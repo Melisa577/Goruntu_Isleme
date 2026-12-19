@@ -6,9 +6,9 @@ Vize: https://github.com/Melisa577/Goruntu_Isleme
 Öğretim elemanı yönergesi: Görüntü İşleme Final Ödevi 2026–2027 v5 (19 sayfa).
 
 ## Durum (teslimden önce okuyunuz)
-- A ve B yöntemi için geliştirme/doğrulama ve test tahminleri Colab’da üretilmiş, test metrikleri hesaplanmadan önce tahminler kilitlenmiştir.
-- U-Net eğitimi Tesla T4 ile tamamlandı (seed=14928, PILOT=False). Test metrikleri bu kilit commit’inden sonra hesaplanacaktır.
-- Bu commit kilitli tahminleri ve kaynak kodu içerir; test metrikleri ve teknik rapor sonraki aşamada hazırlanır.
+- A ve B yöntemi için 32 ana deneyin doğrulama ve test sonuçları kaydedilmiştir; ilk commit içindeki kilitli tahminler değişmemiştir.
+- U-Net eğitimi Tesla T4 ile tamamlandı (seed=14928, PILOT=False). Test metrikleri ilk kilit commit’inden sonra hesaplanmıştır.
+- Bu commit test metriklerini ve sonuç CSV’lerini içerir. Rapor, gerçek commit kimlikleriyle Colab’da oluşturulur ve ağırlıklar/görseller özel teslim arşivinde saklanır.
 - Test tahminleri, test metriklerinden **önce** dondurulur. Teste bakarak parametre değiştirmeyin.
 - Nihai rapor, çalıştırma sonrasında gerçek CSV kayıtlarından oluşturulur; çıkan raporu ve grafiklerini okuyup kendi gözlemlerinizi ekleyiniz. Rapor algoritmik taslaktır, öğrenci tarafından kontrol edilmelidir.
 

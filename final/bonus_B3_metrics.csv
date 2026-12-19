@@ -1,0 +1,9 @@
+method,experiment,split,unit,dimension,n0,n1,accuracy,balanced_accuracy,precision,sensitivity,f1,coverage,TN,FP,FN,TP,no_decision_0,no_decision_1
+background,B3,test,frame,6,17,17,0.8823529411764706,0.8823529411764706,1.0,0.7647058823529411,0.8666666666666667,1.0,17,0,4,13,0,0
+background,B3,val,frame,6,16,16,0.96875,0.96875,1.0,0.9375,0.967741935483871,1.0,16,0,1,15,0,0
+cell_A,B3,test,frame,1,17,17,1.0,1.0,1.0,1.0,1.0,1.0,17,0,0,17,0,0
+cell_A,B3,val,frame,1,16,16,1.0,1.0,1.0,1.0,1.0,1.0,16,0,0,16,0,0
+cell_B,B3,test,frame,1,17,17,1.0,1.0,1.0,1.0,1.0,1.0,17,0,0,17,0,0
+cell_B,B3,val,frame,1,16,16,1.0,1.0,1.0,1.0,1.0,1.0,16,0,0,16,0,0
+whole,B3,test,frame,1,17,17,1.0,1.0,1.0,1.0,1.0,1.0,17,0,0,17,0,0
+whole,B3,val,frame,1,16,16,1.0,1.0,1.0,1.0,1.0,1.0,16,0,0,16,0,0

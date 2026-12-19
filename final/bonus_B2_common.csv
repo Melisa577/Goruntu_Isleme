@@ -1,0 +1,4 @@
+method_A,sequence,frame,gt_id,cell_id_A,label_A,prediction_A,method_B,cell_id_B,label_B,prediction_B,correct_A,correct_B
+A,02,1,13,7,1,0,B,11,1,0,False,False
+A,02,1,14,8,1,0,B,12,1,0,False,False
+A,02,1,16,6,1,0,B,10,1,0,False,False
