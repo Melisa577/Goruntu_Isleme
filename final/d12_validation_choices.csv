@@ -1,0 +1,7 @@
+method,candidate,dimension,val_balanced_accuracy
+A,D08,10,0.5
+A,D09,5,0.5
+A,D10,3,0.53125
+B,D08,10,1.0
+B,D09,5,1.0
+B,D10,3,1.0
