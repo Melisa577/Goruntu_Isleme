@@ -5,25 +5,27 @@
 Vize: https://github.com/Melisa577/Goruntu_Isleme
 Öğretim elemanı yönergesi: Görüntü İşleme Final Ödevi 2026–2027 v5 (19 sayfa).
 
-## Durum (teslimden önce okuyunuz)
+Bu final projemde klasik segmentasyon ile U-Net tabanlı segmentasyonu karşılaştırmayı; çekirdek ve görüntü düzeyindeki sınıflandırma sonuçlarını ortak veri bölünmesi üzerinden incelemeyi amaçladım.
+
+## Projenin kapsamı ve durumu
 - A ve B yöntemi için 32 ana deneyin doğrulama ve test sonuçları kaydedilmiştir; ilk commit içindeki kilitli tahminler değişmemiştir.
 - U-Net eğitimi Tesla T4 ile tamamlandı (seed=14928, PILOT=False). Test metrikleri ilk kilit commit’inden sonra hesaplanmıştır.
-- Bu commit test metriklerini ve sonuç CSV’lerini içerir. Rapor, gerçek commit kimlikleriyle Colab’da oluşturulur ve ağırlıklar/görseller özel teslim arşivinde saklanır.
-- Test tahminleri, test metriklerinden **önce** dondurulur. Teste bakarak parametre değiştirmeyin.
+- Bu depo, test metriklerini ve sonuç CSV’lerini içerir. Rapor, gerçek commit kimlikleriyle Colab’da oluşturulur ve ağırlıklar/görseller özel teslim arşivinde saklanır.
+- Test tahminleri, test metriklerinden **önce** dondurulur. Test sonuçlarına göre parametre değiştirilmez.
 
-## Colab'da tek defterle çalıştırma
-1. main.ipynb dosyasını https://colab.research.google.com/ üzerinden yükleyin.
-2. Çalışma zamanı > Çalışma zamanı türünü değiştir > GPU (mümkünse T4). Öğretim elemanı U-Net eğitimini öğrencinin çalıştırmasını ister.
-3. İlk hücreler gerekli yardımcı dosyaları oluşturur. Resmî veri arşivi otomatik indirilir; indirme başarısızsa aşağıdaki ZIP'i data.zip adıyla Colab'a yükleyin.
-4. Kör görsel tahmin hücresinde iki etiketli örneğe bakın ve 10 görsel için sırayla 0 (01) veya 1 (02) yazın. Dosya adlarını/etiketleri incelemeyin. Sayısal sonuçları görmeden bu tahminleri kaydedin.
-5. Eğitim hücresi PILOT=False ile 98 geliştirme ve 32 doğrulama karesinde U-Net'i sıfırdan eğitir. Eğitim uzun sürebilir. GPU belleği yetersizse BS=4 gibi daha küçük batch gerekçesini rapora ekleyip **baştan** çalıştırın; model mimarisini değiştirmeyin.
-6. Analiz ve kilitleme hücresi 32 deneyin tahminlerini ve yapılandırmayı yazar. 01_prediction_lock.zip dosyasını indirin; açıp CSV/JSON dosyaları ile bu paketin kaynak kodlarını (temiz notebook) erişilebilir GitHub deponuza, örneğin final/ altında yükleyin. İlk commit hash'i kopyalayın.
-7. Sonraki hücrede gerçek ilk commit hash'ini ve proje bağlantısını girin. Test değerlendirmesi ve kontroller çalışır. 02_evaluation_public.zip dosyasını açıp yeni sonuç dosyalarını aynı GitHub konumuna ikinci commit olarak yükleyin; bu commit hash'ini kopyalayın.
-8. Rapor hücresinde tam öğrenci numarası, ikinci commit hash'i ve kendi görsel/hata gözlemlerinizi girin. 03_private_submission.zip ve private/results/Rapor.pdf oluşur. PDF'yi ve tabloları kontrol edin. Özel teslim arşivinde ağırlıklar ve mikroskop görselleri bulunur; bunu GitHub'a yüklemeyin.
-9. Yönergedeki teslim platformuna gerçek nihai raporu, özel ZIP'i (veya öğretim üyesinin istediği dosyaları) ve erişilebilir GitHub bağlantısını verin.
+## Tekrar üretim: Colab'da tek defterle çalıştırma
+1. `main.ipynb` dosyası [Google Colab](https://colab.research.google.com/) ortamında açılır.
+2. GPU çalışma zamanı seçilir (tercihen Tesla T4).
+3. İlk hücreler yardımcı dosyaları oluşturur ve resmî veri arşivini indirir. Otomatik indirme başarısız olursa arşiv Colab'a `data.zip` adıyla yüklenebilir.
+4. Kör görsel tahminde iki etiketli örnek incelenir; doğrulama grubundan seçilen 10 isimsiz görüntü için sınıf 0 (01) veya 1 (02) kaydedilir. Bu aşama sayısal model sonuçlarından önce gerçekleştirilir.
+5. `PILOT=False` ayarıyla 98 geliştirme ve 32 doğrulama karesi kullanılarak U-Net sıfırdan eğitilir. GPU belleği yetersiz olduğunda batch boyutu küçültülebilir; değişiklik raporda gerekçelendirilir ve eğitim baştan yapılır. Mimarisi korunur.
+6. Analiz hücresi 32 deneyin tahminlerini ve yapılandırmasını `01_prediction_lock.zip` arşivine kaydeder. Tahminler ve temiz kaynak dosyaları ilk Git commit'iyle kilitlenir.
+7. İlk commit'in gerçek hash'i ve proje bağlantısı değerlendirme hücresine girilir. Test değerlendirmesi ve kontroller çalıştırılır; `02_evaluation_public.zip` içindeki yeni CSV dosyaları ikinci commit ile kaydedilir.
+8. Rapor üretiminde tam öğrenci numarası, ikinci commit hash'i ve görsel/hata gözlemleri kullanılır. Sonuç olarak `03_private_submission.zip` ve `private/results/Rapor.pdf` oluşur. Model ağırlıkları ve mikroskop görüntüleri özel arşivde tutulur.
+9. Teslim paketi, nihai PDF raporu, özel ZIP arşivi ve erişilebilir GitHub proje bağlantısından oluşur.
 
 UNet_Starter.ipynb öğretim elemanının ayrı defterinin uyarlanmış halidir; mimari/eğitim değişmemiş, seed ve çıkarım süresi eklenmiştir. main.ipynb aynı kodun içeriğini çalıştırır. İki kez eğitmek gerekmez. Ayrı defter kullanıldıysa nihai UNet_final_14928.zip arşivini final/14928/ içine çıkararak ana defterin eğitim bölümünden devam edilebilir.
-Her iki defterde GitHub'a yüklemeden önce Edit > Clear all outputs (tüm çıktıları temizle) yapın.
+Herkese açık depoda her iki defterin hücre çıktıları temizlenmiş olarak tutulur (Edit > Clear all outputs).
 
 ## Veri ve protokol
 - Resmî veri: https://data.celltrackingchallenge.net/training-datasets/Fluo-N2DH-GOWT1.zip
@@ -34,7 +36,7 @@ Her iki defterde GitHub'a yüklemeden önce Edit > Clear all outputs (tüm çık
 - A: ham görüntüde >25, eliptik 3×3 opening, closing, alan >=50 px, 8 komşuluk. Vize yöntemi değiştirilmedi. B: öğretim elemanı U-Net, ST ile tek model, sigmoid ≥0,50, aynı maske temizliği.
 - Sınır nesneleri iki yöntemde tutulur ve işaretlenir. Watershed kullanılmadı; birleşme/parçalanma incelenir.
 - 24 ölçü ve D15 için lokal GLCM; D07 ön işleme aynı maskelerle; ortak geliştirme medianı/z puanı/Fisher/Spearman; D01–D16 A ve B.
-- Test sonuçları hesaplanmadan önce hash manifesti ve tahminler kaydedilir. İlk commit kimliğini kullanıcı girmek zorundadır; kod hash biçimini kontrol eder, uzak GitHub'da commit varlığını otomatik doğrulamaz.
+- Test sonuçları hesaplanmadan önce hash manifesti ve tahminler kaydedilir. İlk commit kimliği değerlendirme hücresine girdi olarak verilir; kod hash biçimini kontrol eder, uzak GitHub deposundaki varlığı otomatik olarak doğrulamaz.
 
 ## Sonuç dosyaları
 | Dosya | İçerik |
