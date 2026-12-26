@@ -10,7 +10,6 @@ Vize: https://github.com/Melisa577/Goruntu_Isleme
 - U-Net eğitimi Tesla T4 ile tamamlandı (seed=14928, PILOT=False). Test metrikleri ilk kilit commit’inden sonra hesaplanmıştır.
 - Bu commit test metriklerini ve sonuç CSV’lerini içerir. Rapor, gerçek commit kimlikleriyle Colab’da oluşturulur ve ağırlıklar/görseller özel teslim arşivinde saklanır.
 - Test tahminleri, test metriklerinden **önce** dondurulur. Teste bakarak parametre değiştirmeyin.
-- Nihai rapor, çalıştırma sonrasında gerçek CSV kayıtlarından oluşturulur; çıkan raporu ve grafiklerini okuyup kendi gözlemlerinizi ekleyiniz. Rapor algoritmik taslaktır, öğrenci tarafından kontrol edilmelidir.
 
 ## Colab'da tek defterle çalıştırma
 1. main.ipynb dosyasını https://colab.research.google.com/ üzerinden yükleyin.
